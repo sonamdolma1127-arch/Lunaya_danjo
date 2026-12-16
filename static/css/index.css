@@ -1,0 +1,968 @@
+/* =========================================================
+   IVORY & OAK – responsive stylesheet
+   Large desktop : > 1400px  (content centred, max width)
+   Desktop       : 901px – 1400px
+   Tablet        : 601px – 900px  (stacked layout + hamburger)
+   Mobile        : <= 600px
+   Small phone   : <= 380px
+   Landscape phone handled separately
+========================================================= */
+
+:root {
+    --header-h: 80px;
+    --gutter: clamp(16px, 3vw, 40px);
+    --max: 1300px;
+    --h-section: clamp(28px, 3.6vw, 42px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #b8860b;
+    outline-offset: 3px;
+}
+
+#menu {
+    padding: 100px var(--gutter);
+}
+
+#private {
+    padding: 100px var(--gutter);
+}
+
+#contact {
+    background-color: black;
+    color: #fafafa;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: var(--header-h);
+    background-color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    padding-left: var(--gutter);
+}
+
+.logo h1 {
+    font-size: clamp(22px, 3vw, 40px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo h1 a {
+    color: black;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.8vw, 25px);
+    padding-right: var(--gutter);
+    list-style: none;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    font-size: clamp(15px, 1.5vw, 20px);
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    white-space: nowrap;
+}
+
+nav ul li:last-child a {
+    background-color: black;
+    color: white;
+    padding: 12px clamp(14px, 1.8vw, 25px);
+    display: inline-block;
+    border: 1px solid black;
+    transition: 0.3s;
+}
+
+nav ul li:last-child a:hover {
+    background-color: white;
+    color: black;
+}
+
+.nav-btn {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 26px;
+    color: black;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    margin-right: 10px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.main {
+    width: 100%;
+}
+
+.background {
+    width: 100%;
+    padding-top: calc(var(--header-h) + 20px);
+}
+
+.top-line {
+    width: 100%;
+    height: 15px;
+    background: repeating-linear-gradient(
+        to right,
+        white 0px, white 12px,
+        black 12px, black 28px
+    );
+    border-top: 3px solid black;
+    border-bottom: 3px solid black;
+}
+
+.hero {
+    width: 100%;
+    height: clamp(440px, 75vh, 760px);
+    height: clamp(440px, 75svh, 760px);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    padding: 0 20px;
+    text-align: center;
+    color: white;
+}
+
+.content h1 {
+    font-size: clamp(38px, 8vw, 90px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: clamp(17px, 2.6vw, 28px);
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: clamp(28px, 5vw, 60px);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.buttons a {
+    text-decoration: none;
+}
+
+.buttons button {
+    width: 300px;
+    max-width: 100%;
+    height: 70px;
+    font-size: clamp(15px, 1.6vw, 20px);
+    font-family: Georgia, serif;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.reserve {
+    background-color: white;
+    color: black;
+    border: 1px solid white;
+}
+
+.menu {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+/* =========================
+   STORY
+========================= */
+
+#story .section {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(60px, 8vw, 110px) var(--gutter) 0;
+}
+
+#story .image,
+#story .right-section {
+    width: 50%;
+}
+
+#story .image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.uppercase {
+    padding-bottom: 25px;
+}
+
+.heading {
+    font-size: clamp(15px, 1.5vw, 20px);
+    padding-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: var(--h-section);
+    line-height: 1.2;
+}
+
+.story {
+    padding-bottom: 25px;
+    line-height: 1.9;
+    color: gray;
+    font-size: clamp(16px, 1.5vw, 19px);
+}
+
+/* =========================
+   DINING EXPERIENCE
+========================= */
+
+.dinner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(70px, 10vw, 130px) var(--gutter) 0;
+    text-align: center;
+}
+
+.experience {
+    padding-bottom: 20px;
+}
+
+.traditions {
+    padding-bottom: clamp(30px, 5vw, 70px);
+}
+
+.traditions h1 {
+    font-size: var(--h-section);
+}
+
+.boxs {
+    display: flex;
+    gap: clamp(16px, 2.5vw, 32px);
+    padding-bottom: 20px;
+}
+
+.box {
+    flex: 1;
+    border: 1px solid black;
+    text-align: center;
+    padding: clamp(22px, 3vw, 36px);
+}
+
+.box i {
+    font-size: 30px;
+}
+
+.season {
+    font-weight: bold;
+    margin: 25px 0;
+    font-size: clamp(19px, 2vw, 22px);
+}
+
+.season_para {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.6;
+    color: grey;
+}
+
+/* =========================
+   MENU
+========================= */
+
+/* keep every block inside the menu centred and capped on big screens */
+#menu > * {
+    max-width: var(--max);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mennu {
+    text-align: center;
+}
+
+.seasonal {
+    padding-bottom: 25px;
+}
+
+.masterpieces {
+    padding-bottom: clamp(30px, 4vw, 50px);
+}
+
+.masterpieces h1 {
+    font-size: var(--h-section);
+}
+
+.menu_page {
+    padding-bottom: 40px;
+}
+
+.starter {
+    font-size: clamp(21px, 2.2vw, 25px);
+}
+
+.starter hr {
+    border: none;
+    border-top: 1px solid black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(30px, 5vw, 70px);
+    row-gap: 30px;
+    padding-bottom: 30px;
+}
+
+.menu_page .items {
+    padding-top: 40px;
+}
+
+.item {
+    padding-bottom: 20px;
+}
+
+.item_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+.item_H {
+    font-size: clamp(16px, 1.5vw, 18px);
+}
+
+.item_price {
+    font-weight: bold;
+    font-size: clamp(17px, 1.6vw, 20px);
+    white-space: nowrap;
+}
+
+.item hr {
+    border: none;
+    border-top: 1px dashed black;
+}
+
+.ingrediants {
+    color: gray;
+    padding-top: 18px;
+    line-height: 1.5;
+}
+
+.menu_last {
+    text-align: center;
+    padding: 30px 0 60px;
+    color: gray;
+}
+
+/* =========================
+   LIVE PIANO
+========================= */
+
+#piano .section {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(40px, 5vw, 60px) var(--gutter) 0;
+}
+
+.left_section,
+.right_section {
+    width: 50%;
+}
+
+.piano_head {
+    padding-bottom: 25px;
+    font-weight: bold;
+}
+
+.piano_head h1 {
+    font-size: var(--h-section);
+}
+
+.piano_para {
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.75;
+    padding-bottom: 25px;
+    color: gray;
+}
+
+.right_section img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 615 / 440;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.list {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 25px;
+}
+
+.icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #e5e5e5;
+    border-radius: 50%;
+}
+
+.icon_head {
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: bold;
+    padding-bottom: 5px;
+}
+
+.icon_para {
+    font-size: 14px;
+    color: gray;
+    line-height: 1.5;
+}
+
+/* =========================
+   PRIVATE DINING
+========================= */
+
+.private_dinig {
+    max-width: var(--max);
+    margin: 0 auto;
+    border: 1px solid black;
+    display: flex;
+    align-items: stretch;
+}
+
+.dinning_left,
+.dining_right {
+    width: 50%;
+}
+
+.dinning_left img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.dining_right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(30px, 5vw, 60px) clamp(24px, 5vw, 70px);
+}
+
+.right_head {
+    padding-bottom: 20px;
+}
+
+.dining_header {
+    padding-bottom: 20px;
+}
+
+.dining_header h1 {
+    font-size: var(--h-section);
+}
+
+.dinig_para {
+    color: gray;
+    line-height: 1.7;
+    font-size: clamp(15px, 1.4vw, 16px);
+    padding-bottom: 25px;
+}
+
+.inquire-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 46px;
+    border: 1px solid black;
+    color: black;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-family: Georgia, serif;
+}
+
+.inquire-btn:hover {
+    background-color: black;
+    color: white;
+    transition: 0.3s;
+}
+
+/* =========================
+   RESERVATION
+========================= */
+
+.reservation {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: clamp(24px, 5vw, 50px) clamp(18px, 6vw, 70px);
+    border: 1px solid black;
+    background-color: #fafafa;
+}
+
+.tabel {
+    padding-bottom: 20px;
+    font-size: clamp(14px, 1.4vw, 18px);
+}
+
+.reser_heading {
+    padding-bottom: 10px;
+}
+
+.reser_heading h1 {
+    font-size: var(--h-section);
+}
+
+.reserv_para {
+    color: gray;
+    padding-bottom: 30px;
+    line-height: 1.5;
+}
+
+.first,
+.second {
+    display: flex;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.input,
+.input_s,
+.input_t {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.input label,
+.input_s label,
+.input_t label {
+    color: gray;
+    font-size: clamp(15px, 1.4vw, 18px);
+}
+
+.input input,
+.input_s input {
+    border: 1px solid black;
+    width: 100%;
+    height: 46px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 16px; /* 16px stops iOS zoom-on-focus */
+    background: white;
+}
+
+.third {
+    display: flex;
+    padding-bottom: 30px;
+}
+
+.input_t textarea {
+    border: 1px solid black;
+    width: 100%;
+    min-height: 120px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    background: white;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+}
+
+.button button {
+    width: 60%;
+    height: 52px;
+    color: white;
+    background-color: black;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.last_form {
+    color: green;
+    text-align: center;
+    padding-top: 40px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.location_section {
+    display: flex;
+    gap: clamp(24px, 4vw, 60px);
+    background-color: white;
+    color: black;
+    padding: clamp(50px, 6vw, 75px) max(var(--gutter), calc((100% - var(--max)) / 2));
+}
+
+.left_location,
+.right_location {
+    width: 50%;
+}
+
+.left_location {
+    padding-top: 30px;
+}
+
+.location {
+    padding-bottom: 30px;
+}
+
+.location h1 {
+    font-size: var(--h-section);
+}
+
+.hour {
+    display: flex;
+    gap: 30px;
+    padding-bottom: 20px;
+}
+
+.hour i,
+.hourss i {
+    padding-top: 5px;
+    font-size: 20px;
+    width: 22px;
+    flex-shrink: 0;
+}
+
+.hour p {
+    color: gray;
+    line-height: 1.5;
+}
+
+.hourss {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0 15px;
+}
+
+.hourss p {
+    color: gray;
+    line-height: 1.5;
+}
+
+.map {
+    width: 100%;
+    height: clamp(280px, 40vw, 420px);
+    margin-top: 30px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.copy {
+    text-align: center;
+    color: gray;
+    padding: 30px var(--gutter);
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   TABLET + BELOW (<= 900px): hamburger + stacked layout
+========================================================= */
+
+@media (max-width: 900px) {
+
+    :root { --header-h: 70px; }
+
+    /* ---- Navigation ---- */
+    .nav-btn { display: block; }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - var(--header-h));
+        overflow-y: auto;
+        background-color: white;
+        border-top: 1px solid #ddd;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .header.open .nav { display: block; }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px var(--gutter) 24px;
+    }
+
+    nav ul li {
+        font-size: 18px;
+        border-bottom: 1px solid #eee;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+        margin-top: 16px;
+    }
+
+    nav ul li:last-child a {
+        text-align: center;
+        padding: 15px;
+    }
+
+    /* ---- Stack two-column sections ---- */
+    #story .section,
+    #piano .section,
+    .private_dinig,
+    .location_section {
+        flex-direction: column;
+    }
+
+    #story .image,
+    #story .right-section,
+    .left_section,
+    .right_section,
+    .dinning_left,
+    .dining_right,
+    .left_location,
+    .right_location {
+        width: 100%;
+    }
+
+    #story .image img { aspect-ratio: 16 / 10; }
+
+    /* image after text on the piano block feels more natural on small screens */
+    .dinning_left img {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .left_location { padding-top: 0; }
+
+    .boxs {
+        flex-direction: column;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    #menu,
+    #private { padding-top: 70px; padding-bottom: 70px; }
+
+    .second { flex-wrap: wrap; }
+    .second .input_s { flex: 1 1 200px; }
+}
+
+
+/* =========================================================
+   MOBILE (<= 600px)
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .hero { height: clamp(460px, 78svh, 560px); }
+
+    .buttons {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .buttons a {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .buttons button {
+        width: 100%;
+        height: 58px;
+        letter-spacing: 2px;
+    }
+
+    .items {
+        grid-template-columns: 1fr;
+        row-gap: 5px;
+    }
+
+    .menu_page { padding-bottom: 20px; }
+    .menu_page .items { padding-top: 25px; }
+
+    .first,
+    .second {
+        flex-direction: column;
+        gap: 22px;
+        padding-bottom: 22px;
+    }
+
+    .second .input_s { flex: none; width: 100%; }
+
+    .button button { width: 100%; }
+
+    .inquire-btn { width: 100%; }
+
+    .hour,
+    .hourss { gap: 18px; }
+
+    #private { padding-left: 16px; padding-right: 16px; }
+}
+
+
+/* =========================================================
+   SMALL PHONES (<= 380px)
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .logo h1 { font-size: 20px; }
+    .item_head { flex-direction: column; gap: 4px; }
+    .content h1 { font-size: 34px; }
+}
+
+
+/* =========================================================
+   LANDSCAPE PHONES (short screens)
+========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    :root { --header-h: 60px; }
+
+    .hero { height: auto; min-height: 380px; padding: 50px 0; }
+
+    .content {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+    }
+
+    .hero img { position: absolute; inset: 0; }
+    .content { z-index: 2; }
+    .overlay { z-index: 1; }
+
+    .content p { margin-bottom: 20px; }
+    .buttons { flex-direction: row; }
+    .buttons button { height: 50px; }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}

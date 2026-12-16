@@ -1,0 +1,127 @@
+css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f4f1eb;
+}
+
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 45px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.login-box h1 {
+    font-size: 27px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    color: #222;
+}
+
+.login-box h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.input-box {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.input-box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-box input:focus {
+    border-color: #333;
+}
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.remember a,
+.register a {
+    color: #333;
+    text-decoration: none;
+}
+
+.remember a:hover,
+.register a:hover {
+    text-decoration: underline;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.login-box button:hover {
+    background: #555;
+}
+
+.register {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #555;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.message {
+    margin-top: 15px;
+    color: #b00020;
+}

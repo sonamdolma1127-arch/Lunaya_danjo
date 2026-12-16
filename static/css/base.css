@@ -1,0 +1,148 @@
+:root {
+    --header-h: 80px;
+    --gutter: clamp(16px, 3vw, 40px);
+    --max: 1300px;
+    --h-section: clamp(28px, 3.6vw, 42px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #b8860b;
+    outline-offset: 3px;
+}
+
+#menu {
+    padding: 100px var(--gutter);
+}
+
+#private {
+    padding: 100px var(--gutter);
+}
+
+#contact {
+    background-color: black;
+    color: #fafafa;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: var(--header-h);
+    background-color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    padding-left: var(--gutter);
+}
+
+.logo h1 {
+    font-size: clamp(22px, 3vw, 40px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo h1 a {
+    color: black;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.8vw, 25px);
+    padding-right: var(--gutter);
+    list-style: none;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    font-size: clamp(15px, 1.5vw, 20px);
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    white-space: nowrap;
+}
+
+nav ul li:last-child a {
+    background-color: black;
+    color: white;
+    padding: 12px clamp(14px, 1.8vw, 25px);
+    display: inline-block;
+    border: 1px solid black;
+    transition: 0.3s;
+}
+
+nav ul li:last-child a:hover {
+    background-color: white;
+    color: black;
+}
+
+.nav-btn {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 26px;
+    color: black;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    margin-right: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+.copy {
+    text-align: center;
+    color: gray;
+    padding: 30px var(--gutter);
+    font-size: 16px;
+}

@@ -1,0 +1,789 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+<main>
+    <div class="main">
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section id="logo">
+
+            <div class="background">
+
+                <div class="top-line"></div>
+
+                <div class="hero">
+
+                    {% for h in hero %}
+                    <img src="{{ h.image.url }}" alt="Restaurant">
+                    {% endfor %}
+
+                    <div class="overlay"></div>
+
+                    <div class="content">
+
+                        <h1>IVORY & OAK</h1>
+
+                        <p>An Evening of Flavor and Music</p>
+
+                        <div class="buttons">
+
+                            <a href="#reservation">
+                                <button class="reserve" type="button">
+                                    RESERVE A TABLE
+                                </button>
+                            </a>
+
+                            <a href="#menu">
+                                <button class="menu" type="button">
+                                    VIEW MENU
+                                </button>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STORY SECTION ================= -->
+
+        <section id="story">
+
+            <div class="section">
+
+                <div class="image">
+
+                    <img src="https://files.cdn-files-a.com/uploads/12350307/2000_gi-6a9462b038106.jpg?format=avif"
+                        alt="Restaurant food">
+
+                </div>
+
+                <div class="right-section">
+
+                    <div class="uppercase">
+                        <p>OUR STORY</p>
+                    </div>
+
+                    <div class="heading">
+                        <h1>A Symphony of Culinary Art & Melody</h1>
+                    </div>
+
+                    <div class="story">
+                        <p>
+                            Born from a passion for the finer things in life,
+                            Ivory & Oak represents the perfect harmony between
+                            exquisite European cuisine and the soul-stirring
+                            notes of a live piano performance.
+                        </p>
+                    </div>
+
+                    <div class="story">
+                        <p>
+                            We believe that a meal is more than just sustenance;
+                            it is a performance. Our chefs orchestrate seasonal
+                            ingredients into masterpieces, while our resident
+                            pianist provides the perfect soundtrack to your evening.
+                        </p>
+                    </div>
+
+                    <div class="story">
+                        <p>
+                            Step into an atmosphere of calm luxury, where every
+                            detail—from the polished ivory keys to the deep oak
+                            tables—has been curated for an unforgettable romantic
+                            dinner or celebration.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= DINING EXPERIENCE ================= -->
+
+            <div class="dinner">
+
+                <div class="experience">
+                    <p>THE DINING EXPERIENCE</p>
+                </div>
+
+                <div class="traditions">
+                    <h1>Refined European Traditions</h1>
+                </div>
+
+                <div class="boxs">
+
+                    <div class="box">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                        <div class="season">
+                            <p>Seasonal Ingredients</p>
+                        </div>
+
+                        <div class="season_para">
+                            <p>
+                                Our menu changes with the seasons, ensuring
+                                only the freshest and most vibrant flavors
+                                reach your plate.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="box">
+
+                        <i class="fa-solid fa-wine-glass"></i>
+
+                        <div class="season">
+                            <p>Curated Cellar</p>
+                        </div>
+
+                        <div class="season_para">
+                            <p>
+                                An extensive selection of fine wines from
+                                renowned European vineyards, perfectly paired
+                                with our dishes.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="box">
+
+                        <i class="fa-solid fa-utensils"></i>
+
+                        <div class="season">
+                            <p>Impeccable Service</p>
+                        </div>
+
+                        <div class="season_para">
+                            <p>
+                                Attentive, unobtrusive service that anticipates
+                                your needs and elevates your entire dining experience.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MENU SECTION ================= -->
+
+        <section class="menu-section" id="menu">
+
+            <div class="mennu">
+
+                <div class="seasonal">
+                    <p>SEASONAL MENU</p>
+                </div>
+
+                <div class="masterpieces">
+                    <h1>Culinary Masterpieces</h1>
+                </div>
+
+            </div>
+
+
+            <!-- ================= STARTERS ================= -->
+
+            <div class="menu_page">
+
+                <div class="starter">
+                    <p>Starters</p>
+                    <hr>
+                </div>
+
+                <div class="items">
+
+                    {% for m in menu %}
+
+                    <div class="item">
+
+                        <div class="item_head">
+
+                            <div class="item_H">
+                                <p>{{ m.name }}</p>
+                            </div>
+
+                            <div class="item_price">
+                                <p>{{ m.price }}</p>
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="ingrediants">
+                            <p>{{ m.ingredients }}</p>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= MAIN COURSES ================= -->
+
+            <div class="menu_page">
+
+                <div class="starter">
+                    <p>Main Courses</p>
+                    <hr>
+                </div>
+
+                <div class="items">
+
+                    {% for main in main_course %}
+
+                    <div class="item">
+
+                        <div class="item_head">
+
+                            <div class="item_H">
+                                <p>{{ main.name }}</p>
+                            </div>
+
+                            <div class="item_price">
+                                <p>{{ main.price }}</p>
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="ingrediants">
+                            <p>{{ main.ingredients }}</p>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CHEF'S SPECIALS ================= -->
+
+            <div class="menu_page">
+
+                <div class="starter">
+                    <p>Chef's Specials</p>
+                    <hr>
+                </div>
+
+                <div class="items">
+
+                    {% for c in chef %}
+
+                    <div class="item">
+
+                        <div class="item_head">
+
+                            <div class="item_H">
+                                <p>{{ c.name }}</p>
+                            </div>
+
+                            <div class="item_price">
+                                <p>{{ c.price }}</p>
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="ingrediants">
+                            <p>{{ c.ingrediants }}</p>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= DESSERTS ================= -->
+
+            <div class="menu_page">
+
+                <div class="starter">
+                    <p>Desserts</p>
+                    <hr>
+                </div>
+
+                <div class="items">
+
+                    {% for d in dessert %}
+
+                    <div class="item">
+
+                        <div class="item_head">
+
+                            <div class="item_H">
+                                <p>{{ d.name }}</p>
+                            </div>
+
+                            <div class="item_price">
+                                <p>{{ d.price }}</p>
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="ingrediants">
+                            <p>{{ d.ingrediants }}</p>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="menu_last">
+                <p>
+                    * Menu items are subject to change based on seasonal availability.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= LIVE PIANO SECTION ================= -->
+
+        <section id="piano">
+
+            <div class="section">
+
+                <div class="left_section">
+
+                    <div class="heading">
+                        <p>THE MUSIC</p>
+                    </div>
+
+                    <div class="piano_head">
+                        <h1>Live Piano Evenings</h1>
+                    </div>
+
+                    <div class="piano_para">
+                        <p>
+                            The heart of Ivory & Oak beats to the rhythm of our
+                            resident pianist. Every evening, the dining room is
+                            filled with elegant melodies that elevate your culinary
+                            experience into a multi-sensory journey.
+                        </p>
+                    </div>
+
+
+                    <div class="lists">
+
+                        <div class="list">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+
+                            <div class="icon_p">
+
+                                <div class="icon_head">
+                                    <p>Live Performance Every Evening</p>
+                                </div>
+
+                                <div class="icon_para">
+                                    <p>
+                                        From 7:00 PM until closing, enjoy uninterrupted live music.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="list">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-compact-disc"></i>
+                            </div>
+
+                            <div class="icon_p">
+
+                                <div class="icon_head">
+                                    <p>Classical & Jazz Repertoire</p>
+                                </div>
+
+                                <div class="icon_para">
+                                    <p>
+                                        A sophisticated blend of timeless classics and smooth jazz standards.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="list">
+
+                            <div class="icon">
+                                <i class="fa-solid fa-microphone"></i>
+                            </div>
+
+                            <div class="icon_p">
+
+                                <div class="icon_head">
+                                    <p>Special Guest Vocalists</p>
+                                </div>
+
+                                <div class="icon_para">
+                                    <p>
+                                        Weekend evenings occasionally feature renowned local jazz vocalists.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="right_section">
+
+                    <img src="https://files.cdn-files-a.com/uploads/12350307/1200_gi-6a9462b03811a.jpg?format=avif"
+                        alt="Live piano performance">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRIVATE DINING SECTION ================= -->
+
+        <section id="private">
+
+            <div class="private_dinig">
+
+                <div class="dinning_left">
+
+                    <img src="https://files.cdn-files-a.com/uploads/12350307/1600_gi-6a9462b038122.jpg?format=avif"
+                        alt="Private dining room">
+
+                </div>
+
+
+                <div class="dining_right">
+
+                    <div class="right_head">
+                        <p>CELEBRATIONS</p>
+                    </div>
+
+                    <div class="dining_header">
+                        <h1>Private Dining</h1>
+                    </div>
+
+                    <div class="dinig_para">
+                        <p>
+                            Whether hosting a corporate dinner, an intimate wedding
+                            reception, or a milestone birthday, our private dining
+                            room offers an exclusive enclave for up to 24 guests.
+                            Enjoy a customized seasonal menu and personalized music
+                            selections from our pianist.
+                        </p>
+                    </div>
+
+                    <a href="#contact" class="inquire-btn">
+                        INQUIRE NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESERVATION SECTION ================= -->
+
+        <section id="reservation">
+
+            <div class="reservation">
+
+                <div class="tabel">
+                    <p>BOOK YOUR TABLE</p>
+                </div>
+
+                <div class="reser_heading">
+                    <h1>Reservations</h1>
+                </div>
+
+                <div class="reserv_para">
+                    <p>
+                        We recommend booking in advance, especially for weekend evenings.
+                    </p>
+                </div>
+
+
+                <!-- RESERVATION FORM -->
+
+                <form method="POST" action="{% url 'reservation' %}">
+
+                    {% csrf_token %}
+
+                    <div class="form">
+
+                        <!-- FIRST ROW -->
+
+                        <div class="first">
+
+                            <div class="input">
+
+                                <label for="name">NAME</label>
+
+                                <input type="text" id="name" name="name"
+                                    placeholder="Enter your name" required>
+
+                            </div>
+
+
+                            <div class="input">
+
+                                <label for="email">EMAIL</label>
+
+                                <input type="email" id="email" name="email"
+                                    placeholder="Enter your email" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SECOND ROW -->
+
+                        <div class="second">
+
+                            <div class="input_s">
+
+                                <label for="phone">PHONE</label>
+
+                                <input type="tel" id="phone" name="phone"
+                                    placeholder="Enter your phone number">
+
+                            </div>
+
+
+                            <div class="input_s">
+
+                                <label for="date">DATE</label>
+
+                                <input type="date" id="date" name="date" required>
+
+                            </div>
+
+
+                            <div class="input_s">
+
+                                <label for="guest">GUEST</label>
+
+                                <input type="number" id="guest" name="guest"
+                                    min="1" placeholder="Number of guests" required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- THIRD ROW -->
+
+                        <div class="third">
+
+                            <div class="input_t">
+
+                                <label for="occasion">
+                                    Special Requests / Occasion
+                                </label>
+
+                                <textarea name="special" id="special"
+                                    placeholder="Write your special requests here..."></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT BUTTON -->
+
+                        <div class="button">
+
+                            <button type="submit">
+                                REQUEST RESERVATION
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <div class="last_form">
+
+                    <p>
+                        Thank you! Your reservation request has been sent.
+                        We will confirm with you shortly.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <hr>
+
+
+        <!-- ================= CONTACT SECTION ================= -->
+
+        <section id="contact">
+
+            <div class="location_section">
+
+                <div class="left_location">
+
+                    <div class="location">
+                        <h1>Location & Hours</h1>
+                    </div>
+
+
+                    <div class="hours">
+
+                        <!-- ADDRESS -->
+
+                        <div class="hour">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <p>
+                                123 Symphony Avenue,<br>
+                                Downtown District,<br>
+                                City, ST 12345
+                            </p>
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="hour">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <p>
+                                +1 (555) 123-4567
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- OPENING HOURS -->
+
+                    <div class="hours">
+
+                        <div class="hourss">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <p>
+                                Monday - Thursday: 5:00 PM - 10:30 PM<br><br>
+
+                                Friday - Saturday: 5:00 PM - 11:30 PM<br><br>
+
+                                Sunday: Closed
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GOOGLE MAP -->
+
+                <div class="right_location">
+
+                    <div class="map">
+
+                        <iframe
+                            src="https://www.google.com/maps?q=Kathmandu,Nepal&output=embed"
+                            width="100%"
+                            height="400"
+                            style="border:0;"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOOKING SECTION ================= -->
+
+        <section id="booking">
+
+            <div id="book_a_tabel"></div>
+
+        </section>
+
+    </div>
+</main>
+
+{% endblock body %}
